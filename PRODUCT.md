@@ -4,48 +4,50 @@
 
 ## Platform
 
-Web Application (React 18 + Vite + Tailwind CSS SPA, responsive for desktop and tablet evaluation).
+Web app: React 18, Vite and Tailwind single-page app. Built for desktop, usable on a tablet.
 
 ## Users
 
-Collaborative hiring teams operating under dynamic Role-Based Access Control (RBAC):
-- **Admins:** System administration, LLM engine configuration, user management, and role-to-permission mapping.
-- **HR Chiefs:** High-level recruiting oversight, cross-recruiter session audits, analytics, and offer approvals.
-- **Recruiters:** End-to-end recruitment lifecycle owners (session creation, resume intake, shortlist curation, pipeline movement, offer creation).
-- **Technical & HR Interviewers:** Assigned candidate interviewers reviewing AI evaluations and submitting structured scorecards and recommendations.
-- **Department Directors & Executives (Chairman, CEO/CEC):** Departmental pipeline oversight and high-value offer approval chains.
+Hiring teams, with access set per role:
+
+- **Admins:** configure the LLM, manage users, and decide what each role can do.
+- **HR chiefs:** open any recruiter's sessions, see analytics, give final offer approval.
+- **Recruiters:** own a session from upload to offer: resumes, shortlist, pipeline, interviews, offer letter.
+- **HR and technical interviewers:** read the scores of candidates they interview and submit feedback.
+- **Department directors, CEO, chairman:** sit on management interviews. Directors also give first offer approval when the recruiter asks for it.
+- **Candidates:** invited by link to a portal where they follow their application and can ask to reschedule an interview.
 
 ## Product Purpose
 
-AI-assisted candidate screening, evaluation, and recruitment pipeline orchestration. Teams configure role-weighted criteria, process batches of candidate resumes with LLM analysis, review ranked standings, conduct structured interview panels, execute multi-tier offer approvals, and track confirmed onboarding.
+Screen resumes with an LLM, rank them against weighted criteria, and carry the people worth hiring through interviews, offer approval and joining, in one place.
 
 ## Positioning
 
-Ranked, explainable screening and full-lifecycle hiring intelligence: every candidate evaluation decomposes into weighted criteria that hiring teams can understand, audit, and defend, backed by a unified pipeline from initial intake to joining.
+Every score can be explained. A ranking breaks down into five weighted criteria with a written justification, so a recruiter can defend a shortlist to a hiring manager. The same app then tracks the candidate until their first day.
 
 ## Operating Context
 
-- **Screening Sessions:** Intake batches (job description + candidate resumes) transition asynchronously through uploading, text extraction, LLM scoring, and ranked states with real-time progress indicators.
-- **Hiring Pipeline:** Candidates advance through structured stages (`Sourced`, `Screening`, `Interviewing`, `Interviewed`, `Offer`, `Joining`) with historical stage tracking and audit events.
-- **Interview Logistics:** Multi-mode interview coordination supporting onsite rooms, online video links, and phone screens.
-- **Approval Workflow:** Offers undergo multi-stakeholder approval prior to official candidate delivery and joining confirmation.
+- **Screening sessions** run asynchronously: upload, text extraction, scoring, ranked. Progress updates live.
+- **Pipeline stages:** Shortlisted, Contacted, Interviewing, Interviewed, Offer, Offer approved, Offer sent, Accepted or Declined, Joining. Each change is logged with who and when.
+- **Interviews** are onsite (location and room), online (link and passcode) or by phone.
+- **Offers** need approval before they can be sent.
 
 ## Capabilities and Constraints
 
-- React 18 + TypeScript + Vite + Tailwind CSS SPA with instant light/dark theme toggle.
-- Spring Boot 3.3 REST API with Spring Security and JWT authentication.
-- Dynamic permission enforcement (`SESSION_RUN`, `SESSION_VIEW_ALL`, `CANDIDATE_REVIEW`, `PIPELINE_MANAGE`, `OFFER_APPROVE`, `INTERVIEW_FEEDBACK`, `ANALYTICS_VIEW`, `USER_MANAGE`, `ROLE_MANAGE`, `AUDIT_VIEW`).
-- Async worker with rate limiting, retries, and failure isolation for any OpenAI-compatible LLM endpoint.
-- S3-compatible document storage (MinIO) with short-lived presigned URLs.
-- Self-hosted fonts with zero external CDN dependencies.
+- Light and dark themes, switchable instantly.
+- Spring Boot 3.3 REST API, Spring Security with JWT.
+- Ten permissions: `SESSION_RUN`, `SESSION_VIEW_ALL`, `CANDIDATE_REVIEW`, `PIPELINE_MANAGE`, `OFFER_APPROVE`, `INTERVIEW_FEEDBACK`, `ANALYTICS_VIEW`, `USER_MANAGE`, `ROLE_MANAGE`, `AUDIT_VIEW`.
+- A separate worker scores resumes, with rate limiting, retries, and per-resume failure isolation. Any OpenAI-compatible endpoint.
+- Documents in MinIO, downloaded through short-lived presigned URLs.
+- Fonts are self-hosted; no external CDN.
 
 ## Product Principles
 
-- **Every score is explainable:** Evaluators see criterion scores, justifications, strengths, and gaps.
-- **Fast, decisive scanning:** Standings tables and radar charts provide immediate clarity.
-- **Explicit state and permission gating:** Roles see only what they are authorized to manage, while stage progression and model health are continuously transparent.
-- **Comprehensive hiring lifecycle:** Continuity from resume intake to confirmed joining.
+- **Show the reasoning.** Criterion scores, justification, strengths and gaps sit next to every composite score.
+- **Fast to scan.** The standings table and radar chart should answer "who's on top" at a glance.
+- **Clear state and permissions.** People only see actions they're allowed to take. Session status and model health are always visible.
+- **One record per candidate.** From resume upload to joining date.
 
 ## Accessibility & Inclusion
 
-WCAG AA contrast standards, visible keyboard navigation focus, reduced-motion responsiveness, and semantic HTML structure.
+WCAG AA contrast, visible keyboard focus, reduced motion respected, semantic HTML.
