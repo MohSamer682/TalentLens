@@ -1,8 +1,22 @@
 # TalentLens
 
-TalentLens ranks resumes against a job and carries the shortlist through interviews, offer approval and joining. Recruiters weight the criteria, an LLM scores each resume, and every score comes with its reasons.
+[![CI](https://github.com/MohSamer682/TalentLens/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MohSamer682/TalentLens/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Shortlisted candidates get a portal to follow their application and ask to reschedule an interview.
+**Rank a thousand resumes, and be able to explain every score.**
+
+A ranked list is no use if nobody can say why someone is on top. In TalentLens the recruiter sets how much each criterion counts, an LLM scores the resume against each one, and plain code works out the total. Every score comes with its reasons, and people make the decisions.
+
+It doesn't stop at the shortlist. The same app carries candidates through interviews, offer approval and joining, and gives them a portal to follow their application.
+
+```mermaid
+flowchart LR
+  upload[Job + resumes] --> score[Score and rank]
+  score --> shortlist[Shortlist]
+  shortlist --> interviews[Interviews]
+  interviews --> offer[Offer approval]
+  offer --> joining[Joining]
+```
 
 **Stack:** Java 21, Spring Boot 3.3, React 18, TypeScript, Tailwind CSS, PostgreSQL 16, MinIO, Docker Compose. Scoring works with any OpenAI-compatible endpoint.
 
